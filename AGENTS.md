@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+Portfolio video titles and nullable Drive IDs live in one data module, and all gallery pages share one responsive video component so source replacements and presentation stay consistent.

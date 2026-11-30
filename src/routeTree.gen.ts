@@ -10,33 +10,80 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as OurWorkRouteImport } from './routes/our-work'
+import { Route as OurWorkIndexRouteImport } from './routes/our-work.index'
+import { Route as OurWorkLongFormRouteImport } from './routes/our-work.long-form'
+import { Route as OurWorkShortFormRouteImport } from './routes/our-work.short-form'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OurWorkRoute = OurWorkRouteImport.update({
+  id: '/our-work',
+  path: '/our-work',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OurWorkIndexRoute = OurWorkIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => OurWorkRoute,
+} as any)
+const OurWorkLongFormRoute = OurWorkLongFormRouteImport.update({
+  id: '/long-form',
+  path: '/long-form',
+  getParentRoute: () => OurWorkRoute,
+} as any)
+const OurWorkShortFormRoute = OurWorkShortFormRouteImport.update({
+  id: '/short-form',
+  path: '/short-form',
+  getParentRoute: () => OurWorkRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/our-work': typeof OurWorkRouteWithChildren
+  '/our-work/long-form': typeof OurWorkLongFormRoute
+  '/our-work/short-form': typeof OurWorkShortFormRoute
+  '/our-work/': typeof OurWorkIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/our-work/long-form': typeof OurWorkLongFormRoute
+  '/our-work/short-form': typeof OurWorkShortFormRoute
+  '/our-work': typeof OurWorkIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/our-work': typeof OurWorkRouteWithChildren
+  '/our-work/long-form': typeof OurWorkLongFormRoute
+  '/our-work/short-form': typeof OurWorkShortFormRoute
+  '/our-work/': typeof OurWorkIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/our-work'
+    | '/our-work/long-form'
+    | '/our-work/short-form'
+    | '/our-work/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/our-work/long-form' | '/our-work/short-form' | '/our-work'
+  id:
+    | '__root__'
+    | '/'
+    | '/our-work'
+    | '/our-work/long-form'
+    | '/our-work/short-form'
+    | '/our-work/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  OurWorkRoute: typeof OurWorkRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +95,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/our-work': {
+      id: '/our-work'
+      path: '/our-work'
+      fullPath: '/our-work'
+      preLoaderRoute: typeof OurWorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/our-work/': {
+      id: '/our-work/'
+      path: '/'
+      fullPath: '/our-work/'
+      preLoaderRoute: typeof OurWorkIndexRouteImport
+      parentRoute: typeof OurWorkRoute
+    }
+    '/our-work/long-form': {
+      id: '/our-work/long-form'
+      path: '/long-form'
+      fullPath: '/our-work/long-form'
+      preLoaderRoute: typeof OurWorkLongFormRouteImport
+      parentRoute: typeof OurWorkRoute
+    }
+    '/our-work/short-form': {
+      id: '/our-work/short-form'
+      path: '/short-form'
+      fullPath: '/our-work/short-form'
+      preLoaderRoute: typeof OurWorkShortFormRouteImport
+      parentRoute: typeof OurWorkRoute
+    }
   }
 }
 
+interface OurWorkRouteChildren {
+  OurWorkLongFormRoute: typeof OurWorkLongFormRoute
+  OurWorkShortFormRoute: typeof OurWorkShortFormRoute
+  OurWorkIndexRoute: typeof OurWorkIndexRoute
+}
+
+const OurWorkRouteChildren: OurWorkRouteChildren = {
+  OurWorkLongFormRoute: OurWorkLongFormRoute,
+  OurWorkShortFormRoute: OurWorkShortFormRoute,
+  OurWorkIndexRoute: OurWorkIndexRoute,
+}
+
+const OurWorkRouteWithChildren =
+  OurWorkRoute._addFileChildren(OurWorkRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  OurWorkRoute: OurWorkRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

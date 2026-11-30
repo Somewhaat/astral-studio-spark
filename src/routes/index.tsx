@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import logoUrl from "@/assets/halfa-logo.png";
 
 export const Route = createFileRoute("/")({
@@ -30,18 +30,6 @@ const SERVICES = [
   { title: "QC & Revisions", body: "Dedicated QC team plus Frame.io revisions returned within 24–48 hours." },
 ];
 
-const REELS = [
-  { id: "1br_jHXgjqdsNE6HX7bkT1ZU-WqXrOe5X", title: "Why Dental Clinics Struggle to Grow", tag: "Healthcare" },
-  { id: "1_bMDFsaKgD471VCGNG079OFBlxmH_yw7", title: "POV: Building a SaaS While Working a 9–5", tag: "Founder" },
-  { id: "1zyMC7lVLnXxmPzdjhcoM45baHX_PsmWE", title: "Views don’t equal sales", tag: "Marketing" },
-  { id: "1IUZsd8hVjxVQSndWYXTNUTxlAEGMoBIx", title: "Stop chasing balance so early", tag: "Mindset" },
-  { id: "1EKAnMoy3CpJEnD278UHCDc_kSZNIZe46", title: "Lead Gen Systems That Actually Work", tag: "Agency" },
-  { id: "1zMg93XaBNjVnSV0Bj-hCAztPy5zB5VYV", title: "Best Sales Lesson I’ve Ever Learned", tag: "Sales" },
-  { id: "1zlT8ZKQAEY0BU-19DkTlkhvg47nLEHnJ", title: "Locked in.", tag: "Personal Brand" },
-  { id: "1GUM7aM6W4sn7c5wtSF8KtoKrrdnh-Zyj", title: "5 Areas to Start in Real Estate", tag: "Real Estate" },
-  { id: "1XKjNzKmLmFmIdcXjzWuTlcp35B097tgH", title: "You Don’t Deserve Success If You Can’t Do This", tag: "Mindset" },
-];
-
 const STATS = [
   { num: "40+", label: "Clients" },
   { num: "1000+", label: "Videos Delivered" },
@@ -69,7 +57,6 @@ function Index() {
       <Hero />
       <Marquee />
       <Services />
-      <Work />
       <Stats />
       <Testimonials />
       <FAQSection />
@@ -116,10 +103,10 @@ function Hero() {
             className="rounded-full bg-primary text-primary-foreground px-7 py-3 font-semibold hover:opacity-90 transition">
             Book a Free Call
           </a>
-          <a href="#work"
+          <Link to="/our-work"
             className="rounded-full border border-border px-7 py-3 font-semibold hover:bg-secondary transition">
             See Our Work
-          </a>
+          </Link>
         </div>
       </div>
     </section>
@@ -159,40 +146,6 @@ function Services() {
             <h3 className="font-display text-3xl uppercase mb-3">{s.title}</h3>
             <p className="text-muted-foreground">{s.body}</p>
           </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function Work() {
-  return (
-    <section id="work" className="mx-auto max-w-7xl px-6 py-24 md:py-32">
-      <div className="mb-14">
-        <span className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Selected Work</span>
-        <h2 className="font-display text-5xl md:text-7xl uppercase mt-3">Reels That Hit</h2>
-        <p className="text-muted-foreground mt-4 max-w-xl">
-          Hook-first edits engineered for the scroll. Pulled from live client accounts.
-        </p>
-      </div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {REELS.map((r) => (
-          <figure key={r.id} className="group rounded-2xl overflow-hidden border border-border bg-card">
-            <div className="aspect-[9/16] w-full bg-black">
-              <iframe
-                src={`https://drive.google.com/file/d/${r.id}/preview`}
-                allow="autoplay"
-                allowFullScreen
-                className="w-full h-full"
-                loading="lazy"
-                title={r.title}
-              />
-            </div>
-            <figcaption className="p-5">
-              <div className="text-xs uppercase tracking-widest text-primary mb-2">{r.tag}</div>
-              <div className="font-semibold">{r.title}</div>
-            </figcaption>
-          </figure>
         ))}
       </div>
     </section>

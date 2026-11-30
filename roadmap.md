@@ -1,4 +1,4 @@
-- [ ] Update the homepage work link and remove only the existing 9-video work section.
-- [ ] Add Our Work, Short Form, and Long Form pages with breadcrumb/home navigation.
-- [ ] Add centralized Google Drive video placeholders and responsive 9:16 / 16:9 galleries.
+- [x] Update the homepage work link and remove only the existing 9-video work section.
+- [x] Add Our Work, Short Form, and Long Form pages with breadcrumb/home navigation.
+- [x] Add centralized Google Drive video placeholders and responsive 9:16 / 16:9 galleries.
 - [ ] Verify all new pages, direct refreshes, metadata, and build output.
